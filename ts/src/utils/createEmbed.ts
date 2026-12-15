@@ -1,7 +1,7 @@
 import { getConfig } from "@config/load.js";
 import { VERSION } from "@constants/global.js";
 import { Embed } from "seyfert";
-import { ColorResolvable } from "seyfert/lib/common/index.js";
+import { ColorResolvable } from "seyfert/lib/common";
 
 /*
  * No need to return `embed`, as the embed object is pass by reference.

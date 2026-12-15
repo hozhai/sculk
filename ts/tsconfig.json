@@ -17,16 +17,16 @@
     "skipLibCheck": true,
     "noErrorTruncation": true,
     "outDir": "./dist",
-    "rootDir": "./src",
+    "rootDir": "old/src",
     "stripInternal": true,
     "paths": {
-      "@config/*": ["./src/config/*"],
-      "@bridge/*": ["./src/bridge/*"],
-      "@types/*": ["./src/types/*"],
-      "@utils/*": ["./src/utils/*"],
-      "@constants/*": ["./src/constants/*"]
+      "@config/*": ["old/src/config/*"],
+      "@bridge/*": ["old/src/bridge/*"],
+      "@types/*": ["old/src/types/*"],
+      "@utils/*": ["old/src/utils/*"],
+      "@constants/*": ["old/src/constants/*"]
     }
   },
   "exclude": ["node_modules"],
-  "include": ["src/**/*"]
+  "include": ["old/src/**/*"]
 }

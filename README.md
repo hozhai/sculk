@@ -21,41 +21,41 @@ If you'd like to run this guild bot yourself, make sure to duplicate [config.exa
 
 Sculk's current features are as follow:
 
-* Customizable branding
-  * Change the color of the bot's Discord embeds, and even the name; make Sculk completely yours with no trace of *sculk* behind
-* Discord <-> Guild chat (/gc) bridge
-  * Customizable separator
-  * Customizable prefix
-  * Customizable webhook name
-  * Option to replace `discord` with `disc0rd` to prevent that annoying warning message from popping up for everyone
-  * Option to replace URLs sent from the Discord with `[link]` in-game.
-  * Option to replace attachments sent from the Discord with `[attachment(s)]` in-game.
-* Discord <-> Officer chat (/oc) bridge
-  * Option to enable/disable this functionality
-* Guild join, leave, and kick messages
-  * Option to embed a [SkyCrypt](https://sky.shiiyu.moe) link into usernames when joining/leaving the server
-  * Option to anonymize the kicker
-  * Ability to choose which channel these messages are sent to
+- Customizable branding
+  - Change the color of the bot's Discord embeds, and even the name; make Sculk completely yours with no trace of _sculk_ behind
+- Discord <-> Guild chat (/gc) bridge
+  - Customizable separator
+  - Customizable prefix
+  - Customizable webhook name
+  - Option to replace `discord` with `disc0rd` to prevent that annoying warning message from popping up for everyone
+  - Option to replace URLs sent from the Discord with `[link]` in-game.
+  - Option to replace attachments sent from the Discord with `[attachment(s)]` in-game.
+- Discord <-> Officer chat (/oc) bridge
+  - Option to enable/disable this functionality
+- Guild join, leave, and kick messages
+  - Option to embed a [SkyCrypt](https://sky.shiiyu.moe) link into usernames when joining/leaving the server
+  - Option to anonymize the kicker
+  - Ability to choose which channel these messages are sent to
 
 ## Planned Features
 
 Sculk is not finished! Here are some of the things Sculk aims to implement in the future (keep in mind that this list may be changed or modified at any time):
 
-* Event reminders
-  * Sends a reminder for events such as the Dark Auction, Farming Contest, etc.
-* Guild commands
-  * These are prefix commands that can be executed from both the in-game chat and the Discord channel.
-    * Customizable prefix (default `s!`)
-    * Option to disable commands of your choosing
-    * Option to add your own aliases to commands of your choosing
-  * `s!nw <player>` - shows a player's networth given their username
-    * `<player>` argument is optional if sent from the in-game chat
-  * `s!cata <player>` - shows a player's Catacombs level along with their class levels
-    * `<player>` argument is optional if sent from the in-game chat
-  * `s!lvl <player>` - shows a player's Skyblock level
-    * `<player>` argument is optional if sent from the in-game chat
-  * `s!8ball` - your average 8ball command
-  * `s!dice [number]` - rolls an n-sided dice (defaults to n = 6)
+- Event reminders
+  - Sends a reminder for events such as the Dark Auction, Farming Contest, etc.
+- Guild commands
+  - These are prefix commands that can be executed from both the in-game chat and the Discord channel.
+    - Customizable prefix (default `s!`)
+    - Option to disable commands of your choosing
+    - Option to add your own aliases to commands of your choosing
+  - `s!nw <player>` - shows a player's networth given their username
+    - `<player>` argument is optional if sent from the in-game chat
+  - `s!cata <player>` - shows a player's Catacombs level along with their class levels
+    - `<player>` argument is optional if sent from the in-game chat
+  - `s!lvl <player>` - shows a player's Skyblock level
+    - `<player>` argument is optional if sent from the in-game chat
+  - `s!8ball` - your average 8ball command
+  - `s!dice [number]` - rolls an n-sided dice (defaults to n = 6)
 
 Feel free to suggest more features in the [Discord](https://discord.gg/Q7JvCxMkjU)!
 

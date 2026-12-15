@@ -19,5 +19,5 @@ export function getMinecraft(): mineflayer.Bot {
 }
 
 export function setMinecraft(newMinecraft: mineflayer.Bot) {
-  return minecraft = newMinecraft
+  return (minecraft = newMinecraft);
 }

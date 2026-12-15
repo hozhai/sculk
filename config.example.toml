@@ -41,14 +41,17 @@ webhook_format = "{user} [{role}]"
 #               (note how there is a space after [DC])
 # Leave empty for no prefix.
 prefix = "[DC] "
-# Replaces every mention of "discord" in the Discord bridge channel with "disc0rd" to get rid of that annoying warning message .
-bypass_discord_string = true
 # Hides the kicker's name when kicking someone out of the guild.
 anonymize_kicker = false
+
+# Config related to filtering words from bridge
+[filter]
 # Replace any URLs sent through the Discord into "[link]" when sent to guild chat.
 replace_link = true
 # Replace any files/images sent through the Discord into "[attachment]" when sent to guild chat.
 replace_attachment = true
+# Replaces every mention of "discord" in the Discord bridge channel with "disc0rd" to get rid of that annoying warning message .
+replace_discord_string = true
 
 # Config related specifically to guild chat
 [guild_chat]
@@ -68,7 +71,7 @@ channel_id = "0"
 webhook_url = ""
 
 # Config related to logging data
-[logs]
+[logging]
 # The ID of the channel where join, leave, and kick messages should be sent.
 # Most guilds have this to the same channel as people talk in (the one you
 # defined under the [guild_chat] field.

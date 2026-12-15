@@ -12,8 +12,7 @@ export default class PingCommand extends Command {
     const hypixelPing = getMinecraft().player.ping;
 
     await ctx.write({
-      content:
-        `Pong!\n* The Discord API latency is \`${discordPing}ms\`.\n* The Hypixel server latency is \`${hypixelPing}ms\`.`,
+      content: `Pong!\n* The Discord API latency is \`${discordPing}ms\`.\n* The Hypixel server latency is \`${hypixelPing}ms\`.`,
     });
   }
 }
