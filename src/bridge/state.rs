@@ -1,8 +1,8 @@
 use azalea::prelude::Component;
-use std::sync::Arc;
+use std::{collections::VecDeque, sync::Arc};
 use tokio::sync::Mutex;
 
 #[derive(Default, Clone, Component)]
 pub struct State {
-    pub messages_received: Arc<Mutex<usize>>,
+    pub message_queue: Arc<Mutex<VecDeque<String>>>,
 }

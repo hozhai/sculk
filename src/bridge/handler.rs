@@ -1,15 +1,16 @@
 use azalea::{Client, Event};
 use tracing::info;
 
-use crate::bridge::state::State;
+use crate::{bridge::state::State, config};
 
 pub async fn handle(bot: Client, event: Event, state: State) -> eyre::Result<()> {
     match event {
         Event::Chat(m) => {
-            let mut messages_received = state.messages_received.lock().await;
-            *messages_received += 1;
-            println!("#{messages_received}: {}", m.message().to_ansi());
-            // messages_received gets implicitly unlocked here because it's dropped
+            if config::get().bridge.print_messages_to_console {
+                info!("{}", m.content());
+                let mut queue = state.message_queue.lock().await;
+                queue.push_front(m.content());
+            }
         }
         Event::Spawn => {
             info!("Logged into 'mc.hypixel.net:25565'!");
