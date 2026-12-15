@@ -19,7 +19,11 @@ If you'd like to run this guild bot yourself, make sure to duplicate [config.exa
 
 ## Features
 
-Sculk's current features are as follow:
+Sculk currently has no features as it's being rebuilt in Rust with Azalea. Keep your eyes peeled for future updates!
+
+## Planned Features
+
+Sculk is not finished! Here are some of the things Sculk aims to implement in the future (keep in mind that this list may be changed or modified at any time):
 
 - Customizable branding
   - Change the color of the bot's Discord embeds, and even the name; make Sculk completely yours with no trace of _sculk_ behind
@@ -36,11 +40,6 @@ Sculk's current features are as follow:
   - Option to embed a [SkyCrypt](https://sky.shiiyu.moe) link into usernames when joining/leaving the server
   - Option to anonymize the kicker
   - Ability to choose which channel these messages are sent to
-
-## Planned Features
-
-Sculk is not finished! Here are some of the things Sculk aims to implement in the future (keep in mind that this list may be changed or modified at any time):
-
 - Event reminders
   - Sends a reminder for events such as the Dark Auction, Farming Contest, etc.
 - Guild commands
