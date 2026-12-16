@@ -5,6 +5,7 @@ use std::{error::Error, fs, sync::OnceLock};
 pub struct Config {
     pub branding: Branding,
     pub account: Account,
+    pub discord: Discord,
     pub bridge: Bridge,
     pub filter: Filter,
     pub guild_chat: GuildChat,
@@ -23,6 +24,11 @@ pub struct Branding {
 #[derive(Debug, Deserialize)]
 pub struct Account {
     pub email: String,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct Discord {
+    pub guild_id: String,
 }
 
 #[derive(Debug, Deserialize)]

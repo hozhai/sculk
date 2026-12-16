@@ -11,6 +11,13 @@ color = "#127b80"
 # Color for when an embed displays a failure.
 color_fail = "#042228"
 
+# Discord related config
+[discord]
+# The guild (server) ID. Right click your server on the server list
+# and hover on "Copy Server Info" and then "Copy Server ID. If you
+# cannot see that option, search up online how to enable Developer Mode in Discord.
+guild_id = ""
+
 # Account related config
 [account]
 # The email of the guild bot's Minecraft account;
