@@ -3,22 +3,49 @@ use std::env;
 use azalea::{ClientBuilder, app::AppExit, protocol::account::Account};
 use sculk::{
     bridge::{self, discord::Handler},
-    config,
+    commands, config,
+    models::discord::Data,
 };
-use serenity::prelude::*;
+use serenity::{model::id::GuildId, prelude::*};
 
 #[tokio::main]
 async fn main() -> AppExit {
     // load token from env
-    dotenvy::dotenv().unwrap();
+    dotenvy::dotenv().unwrap_or_else(|err| panic!("{err}"));
 
     // initialize config oncelock
-    config::init("config.toml").unwrap();
+    config::init("config.toml").unwrap_or_else(|err| panic!("{err}"));
 
     let token = env::var("BOT_TOKEN").expect("No BOT_TOKEN in .env found");
-    let intents = GatewayIntents::GUILD_MESSAGES | GatewayIntents::MESSAGE_CONTENT;
+    let intents = GatewayIntents::non_privileged();
+
+    let framework = poise::Framework::builder()
+        .options(poise::FrameworkOptions {
+            commands: vec![commands::ping::ping()],
+            ..Default::default()
+        })
+        .setup(|ctx, _ready, framework| {
+            Box::pin(async move {
+                poise::builtins::register_in_guild(
+                    ctx,
+                    &framework.options().commands,
+                    GuildId::new(
+                        config::get()
+                            .discord
+                            .guild_id
+                            .parse::<u64>()
+                            .unwrap_or_else(|err| panic!("{err}")),
+                    ),
+                )
+                .await?;
+
+                Ok(Data {})
+            })
+        })
+        .build();
 
     let mut client = Client::builder(&token, intents)
+        .framework(framework)
         .event_handler(Handler)
         .await
         .expect("Error initializing Serenity client");
