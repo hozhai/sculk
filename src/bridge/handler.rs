@@ -13,6 +13,9 @@ pub async fn handle(bot: Client, event: Event, state: State) -> eyre::Result<()>
             }
         }
         Event::Spawn => {
+            let mut client = state.minecraft_client.lock().await;
+            *client = Some(bot.clone());
+
             info!("Logged into 'mc.hypixel.net:25565'!");
             info!("Attempting to limbo...");
             bot.chat("/limbo");

@@ -19,9 +19,12 @@ async fn main() -> AppExit {
     let token = env::var("BOT_TOKEN").expect("No BOT_TOKEN in .env found");
     let intents = GatewayIntents::non_privileged();
 
+    let bridge_state = sculk::bridge::state::State::default();
+    let framework_state = bridge_state.clone();
+
     let framework = poise::Framework::builder()
         .options(poise::FrameworkOptions {
-            commands: vec![commands::ping::ping()],
+            commands: vec![commands::ping::ping(), commands::raw::raw()],
             ..Default::default()
         })
         .setup(|ctx, _ready, framework| {
@@ -39,7 +42,9 @@ async fn main() -> AppExit {
                 )
                 .await?;
 
-                Ok(Data {})
+                Ok(Data {
+                    bridge: framework_state,
+                })
             })
         })
         .build();
@@ -62,6 +67,7 @@ async fn main() -> AppExit {
 
     ClientBuilder::new()
         .set_handler(bridge::handler::handle)
+        .set_state(bridge_state)
         .start(account, "mc.hypixel.net:25565")
         .await
 }
